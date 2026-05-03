@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman Kelulusan SMK SPBMA YAPENI JEMBER</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      color: #333;
+    }
+    .container {
+      max-width: 500px;
+      margin: 100px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 15px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #4facfe;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #007bff;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .lulus { color: green; }
+    .tidak { color: red; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Pengumuman Kelulusan</h1>
+    <p>SMK SPBMA YAPENI JEMBER</p>
+    <input type="text" id="nisn" placeholder="Masukkan NISN Anda">
+    <button onclick="cekKelulusan()">Cek Hasil</button>
+    <div class="result" id="hasil"></div>
+  </div>
+
+  <script>
+    const dataSiswa = {
+       "3075374670": { nama: "RIO ZAHRUL NOVIYANTO", status: "LULUS" },
+       "3058769389": { nama: "SAFITRI ANGGUN AMELIA PUTRI", status: "LULUS" },
+      "0039659945": { nama: "TEGAR JAYA SANTOSO", status: "LULUS" },
+      "0075884695": { nama: "FLAVIO CORRILY SYAVARELL", status: "LULUS" },
+      "0087389024": { nama: "INDRA PRAYOGI", status: "LULUS" },
+      "0072059307": { nama: "NAYLA DIAH AYU PALUPI", status: "LULUS" },   
+      "0083925614": { nama: "NUR FADILA", status: "LULUS" },
+      "3072947663": { nama: "MOHAMMAD HASIN AFIFILLAH", status: "LULUS" },
+      "0987654321": { nama: "Budi", status: "TIDAK LULUS" },
+    };
+
+    function cekKelulusan() {
+      const nisn = document.getElementById('nisn').value;
+      const hasil = document.getElementById('hasil');
+
+      if (dataSiswa[nisn]) {
+        const siswa = dataSiswa[nisn];
+        if (siswa.status === "LULUS") {
+          hasil.innerHTML = `Selamat ${siswa.nama}, Anda <span class='lulus'>LULUS</span>`;
+        } else {
+          hasil.innerHTML = `Mohon maaf ${siswa.nama}, Anda <span class='tidak'>TIDAK LULUS</span>`;
+        }
+      } else {
+        hasil.innerHTML = "Data tidak ditemukan!";
+      }
+    }
+  </script>
+</body>
+</html>
